@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102e3b">
+  <title>CampusDrive Cloud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/cloud.css">
+</head>
+<body>
+  <header class="cloud-top"><a class="cloud-brand" href="/">▣ <span>campus<span>drive</span></span></a><div class="top-right"><span class="secure-tag"><i></i> CLOUD MODE</span><a href="/">Local demo ↗</a></div></header>
+  <main class="cloud-wrap">
+    <section class="intro"><p class="eyebrow">ABES · MULTI-TENANT SAAS FILE VAULT</p><h1>Your team’s files,<br><em>kept in their place.</em></h1><p>Private workspaces, measured storage, file versions, and share links that expire.</p></section>
+
+    <section class="card setup-card hidden" id="setupPanel">
+      <div class="card-title"><div><p class="eyebrow">ONE-TIME CONNECTION</p><h2>Connect your Supabase project</h2><p>Only the public project URL and anon/publishable key go in this form.</p></div><span class="step-mark">01</span></div>
+      <form id="configForm" class="form-grid">
+        <label>Project URL<input id="projectUrl" type="url" placeholder="https://project-ref.supabase.co" required></label>
+        <label>Public anon / publishable key<input id="publicKey" type="password" autocomplete="off" placeholder="Paste the public key" required></label>
+        <div class="form-note">Never enter a service-role or secret key here. The app saves these public values in this browser only.</div>
+        <button class="primary" type="submit">Connect project</button>
+      </form>
+    </section>
+
+    <section class="card auth-card hidden" id="authPanel">
+      <div class="card-title"><div><p class="eyebrow">SECURE SIGN-IN</p><h2>Welcome to your vault</h2><p>Use a dedicated test account for evaluators.</p></div><span class="step-mark">02</span></div>
+      <div class="auth-tabs"><button class="selected" data-auth-mode="signin">Sign in</button><button data-auth-mode="signup">Create account</button></div>
+      <form id="authForm" class="form-grid">
+        <label>Email<input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="authPassword" type="password" autocomplete="current-password" minlength="8" required></label>
+        <button class="primary" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <p class="small-note">If account confirmation is enabled, verify your email before signing in.</p>
+    </section>
+
+    <section class="card share-card hidden" id="sharePanel"><p class="eyebrow">TEMPORARY FILE ACCESS</p><h2 id="shareTitle">Opening secure link…</h2><p id="shareMessage">Checking the expiry and preparing a short-lived download.</p><a class="primary button-link hidden" id="shareDownload" href="#">Download file</a></section>
+
+    <section class="hidden" id="dashboardPanel">
+      <div class="dashboard-head"><div><p class="eyebrow">SIGNED-IN WORKSPACE</p><h2 id="helloTitle">Your workspace</h2><p id="signedInEmail"></p></div><button class="quiet-button" id="signOut">Sign out</button></div>
+      <div class="workspace-strip">
+        <label>Workspace<select id="workspaceSelect"></select></label>
+        <span class="role-pill" id="rolePill">Member</span>
+        <button class="quiet-button" id="newWorkspace">＋ New workspace</button>
+        <button class="quiet-button" id="joinWorkspace">↗ Join with code</button>
+      </div>
+      <div class="quota-card"><div class="quota-row"><div><strong>Workspace storage</strong><p id="quotaText">0 MB of 15 MB used</p></div><span id="quotaPct">0%</span></div><div class="quota-track"><span id="quotaFill"></span></div></div>
+      <nav class="cloud-tabs"><button class="active" data-cloud-view="files">Files</button><button data-cloud-view="shares">Shared links</button><button data-cloud-view="activity">Activity</button></nav>
+      <section id="cloudFilesView">
+        <div class="files-toolbar"><div><h3>Files</h3><p>PDF, PNG, JPG, and DOCX · each tenant has a 15 MB quota</p></div><label class="primary upload-label">＋ Upload<input id="cloudFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.docx,application/pdf,image/png,image/jpeg,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></label></div>
+        <div class="cloud-table"><div class="cloud-table-head"><span>File</span><span>Updated</span><span>Size · versions</span><span>Actions</span></div><div id="cloudFileRows"></div><p class="empty-message" id="cloudFilesEmpty">No files yet. Upload a small sample file to begin.</p></div>
+      </section>
+      <section class="cloud-view hidden" id="cloudSharesView"><div class="files-toolbar"><div><h3>Shared links</h3><p>Each link expires ten minutes after creation.</p></div></div><div class="cloud-table"><div id="cloudShareRows"></div><p class="empty-message" id="cloudSharesEmpty">No links in this workspace.</p></div></section>
+      <section class="cloud-view hidden" id="cloudActivityView"><div class="files-toolbar"><div><h3>Activity log</h3><p>Workspace actions, newest first.</p></div></div><div class="cloud-table"><div id="cloudActivityRows"></div><p class="empty-message" id="cloudActivityEmpty">No activity yet.</p></div></section>
+    </section>
+
+    <section class="card hidden" id="workspaceActionPanel">
+      <div class="card-title"><div><p class="eyebrow" id="workspaceActionEyebrow">WORKSPACE</p><h2 id="workspaceActionTitle">Create a workspace</h2><p id="workspaceActionHint">Every workspace is an isolated tenant with its own quota.</p></div></div>
+      <form id="workspaceActionForm" class="form-grid"><label id="workspaceActionLabel">Workspace name<input id="workspaceActionInput" maxlength="80" required placeholder="Robotics Club"></label><div class="form-actions"><button class="quiet-button" type="button" id="cancelWorkspaceAction">Cancel</button><button class="primary" type="submit" id="workspaceActionSubmit">Create workspace</button></div></form>
+    </section>
+
+    <section class="card hidden" id="resultCard"><div class="card-title"><div><p class="eyebrow">INVITE CODE</p><h2>Workspace created</h2><p>Share this code with a member. They must sign in before joining.</p></div></div><div class="invite-row"><code id="inviteCodeDisplay"></code><button class="quiet-button" id="copyInviteCode">Copy code</button></div><button class="primary" id="continueAfterCreate">Continue</button></section>
+
+    <p class="global-message" id="cloudMessage" role="status" aria-live="polite"></p>
+    <footer class="cloud-footer"><span>CampusDrive · cloud app</span><span>Free-tier services only · no card or paid upgrade</span></footer>
+  </main>
+
+  <dialog id="cloudDialog"><div class="dialog-body" id="cloudDialogBody"></div></dialog>
+  <script type="module" src="/cloud-app.js"></script>
+</body>
+</html>

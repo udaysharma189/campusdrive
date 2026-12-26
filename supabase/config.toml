@@ -1,0 +1,6 @@
+project_id = "campusdrive-assessment"
+
+[functions.drive]
+# The public share resolver and signed-in actions share one function. The handler
+# validates user JWTs itself for every private action; share-resolve is public.
+verify_jwt = false

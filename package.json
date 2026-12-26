@@ -1,0 +1,17 @@
+{
+  "name": "campusdrive",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "CampusDrive cloud app and local practice demo",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "supabase": "^3.8.0"
+  }
+}
