@@ -1,6 +1,6 @@
 # Cloud architecture
 
-The cloud implementation is in `public/cloud.html` + `public/cloud-app.js`, `api/health.js`, and `supabase/functions/drive/index.ts`. It needs a student's Supabase project and Vercel deployment before it can be used as a live app.
+The cloud implementation in `public/cloud.html`, `public/cloud-app.js`, `api/health.js`, and `supabase/functions/drive/index.ts` is deployed at [campusdrive-beta.vercel.app](https://campusdrive-beta.vercel.app/cloud.html). The frontend and health endpoint run on Vercel; Supabase provides Auth, Postgres, private Storage, and the stateless Edge Function.
 
 ```mermaid
 flowchart LR
