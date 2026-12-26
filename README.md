@@ -4,7 +4,7 @@ CampusDrive is a multi-tenant file vault for ABES clubs and departments. The pro
 
 ## Current setup status
 
-The cloud code is ready to configure, but it is not connected to a Supabase project or deployed yet. The local practice demo runs without cloud services and must not be presented as a cloud deployment.
+The cloud app is deployed on the free Vercel and Supabase plans. Open the [CampusDrive cloud app](https://campusdrive-beta.vercel.app/cloud.html) or its [health endpoint](https://campusdrive-beta.vercel.app/health). The separate local practice demo below remains browser-only and does not connect to cloud services.
 
 ## Cloud features
 
@@ -40,6 +40,7 @@ Open `http://localhost:4173`. It returns practice-only values from `/health` and
 - [Demo script](docs/demo-script.md)
 - [README submission template](docs/README-template.md)
 - [Architecture diagram](docs/architecture.svg)
+- [Architecture diagram (PNG)](docs/architecture.png)
 
 The supplied Problem 3 statement gives the same parameters to every participant: 15 MB, ten-minute share links, three versions, and four allowed file types. It does not calculate a personal variant from roll-number digits.
 
